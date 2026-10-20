@@ -10,7 +10,9 @@ RepoWeave scans an Angular or React project, builds an evidence profile of how i
 
 Created and maintained by **Roshan Mali**. Publisher id: `roshanmali1205` (extension id `roshanmali1205.repoweave`).
 
-> **Status:** local preview. It is not yet published to the Visual Studio Marketplace, and discovery in real Copilot, Claude Code and Codex clients has not been verified end to end (the extension tests use a mocked VS Code API). See [Known limitations](#known-limitations).
+> **Install:** available on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=roshanmali1205.repoweave). In VS Code, search for **RepoWeave** in the Extensions view, or run `ext install roshanmali1205.repoweave`.
+>
+> **Status:** early release (0.1.x). The extension's automated tests use a mocked VS Code API, so report anything unexpected in real editors. See [Known limitations](#known-limitations).
 
 ---
 
@@ -56,7 +58,7 @@ RepoWeave reads the repository once, records what it can prove (with file paths 
 
 ## Quick start
 
-1. **Install.** In the Extensions view choose `...` → **Install from VSIX…**, then reload the window. Build the VSIX with `npm run package`, or use an existing `repoweave-<version>.vsix`.
+1. **Install.** Search for **RepoWeave** in the VS Code Extensions view and click **Install** (or run `ext install roshanmali1205.repoweave`). Alternatively, choose `...` → **Install from VSIX…** with a VSIX built by `npm run package`.
 2. **Open the studio.** Open an Angular or React folder, trust the workspace, then click **RepoWeave** in the status bar (or run **RepoWeave: Open Harness Studio**).
 3. **Choose your assistant.** Run **RepoWeave: Choose Coding Assistants** and pick Copilot, Claude Code, Codex, or several.
 4. **Generate.** Run **RepoWeave: Generate Harness (All Steps)**. It analyzes, previews, asks for one confirmation, writes, then validates.
@@ -295,7 +297,7 @@ RepoWeave does **not** sign in to, store tokens for, or call Azure DevOps, Jira 
 | Apply is greyed out | Run Preview; resolve every conflict (Keep mine / Use proposal) |
 | "Conflict" on a file you edited | Expected. Keep mine, or Use proposal to overwrite with the generated version |
 | Apply failed or was interrupted | Run **Recover Interrupted Write** (or `node scripts/cli.js recover`) |
-| Old extension behaves differently | Uninstall `roshanmali.repoweave` (the pre-0.1.5 publisher id) before installing `roshanmali1205.repoweave`; installed copies can shadow a local build |
+| Old extension behaves differently | Uninstall `roshanmali.repoweave` (the pre-0.1.5 publisher id) before installing `roshanmali1205.repoweave`; a locally installed VSIX can shadow the Marketplace version |
 | Skills not found with several targets | Skills are shared in one folder; follow the links in the root instruction file, or select a single host |
 | Files missing from the report | Raise `repoweave.maxSourceFiles` (omitted files are listed in the report) |
 | Extension disabled | Trust the workspace; untrusted and virtual workspaces are unsupported |
@@ -342,7 +344,7 @@ Press **F5** in the source project to start an Extension Development Host (`.vsc
 
 ## Known limitations
 
-- Local preview only; real-client discovery (Copilot, Claude Code, Codex) is not yet verified end to end.
+- Early release: automated tests use a mocked VS Code API, and discovery in real Copilot, Claude Code and Codex clients has not been verified end to end.
 - No background daemon or independent multi-agent scheduler — agent execution comes from the coding host.
 - Static analysis cannot establish full business understanding; semantic review is still needed and AI review covers only selected files.
 - Package-based `tsconfig` `extends`, decorator namespace imports and complex computed metadata can stay unresolved. Angular implicit standalone behaviour is inferred only when the version resolves from a lockfile.
